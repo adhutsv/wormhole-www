@@ -34,16 +34,14 @@ function HomePage() {
           </h1>
 
           <p className="mt-6 text-lg leading-relaxed text-stone-400 sm:text-xl">
-            Your AI agent, connected to the apps you use every day.
-            Gmail, Calendar, Notion, Slack — one click, no code.
+            Sign up, connect your SaaS apps, and your AI agent gets instant access.
+            No code, no deploy, no infrastructure.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://github.com/adhutsv/wormhole"
+              href="#signup"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3 font-medium text-white transition-opacity hover:opacity-90"
-              target="_blank"
-              rel="noopener noreferrer"
             >
               Get started
             </a>
@@ -65,20 +63,20 @@ function HomePage() {
           <div className="mt-16 grid gap-8 sm:grid-cols-3">
             <StepCard
               step="01"
-              title="Pick your apps"
-              description="Choose from popular SaaS apps: Google Workspace, Notion, Slack, GitHub, and more. We add new ones based on what you ask for."
+              title="Create your account"
+              description="Sign up in 30 seconds. You get a personal MCP endpoint that your AI agents connect to. Nothing to install, nothing to configure."
               icon={<PlugIcon />}
             />
             <StepCard
               step="02"
-              title="Sign in once"
-              description="OAuth in one click. Read-only by default. You control exactly what your agent can see and do. No passwords stored."
+              title="Connect your apps"
+              description="Pick from Google Workspace, Notion, Slack, and more. One-click OAuth. You review every permission before granting access."
               icon={<ShieldIcon />}
             />
             <StepCard
               step="03"
               title="Your agent is ready"
-              description="Ask your AI agent to check your calendar, find a draft, or search your notes. It just works — no setup, no code."
+              description="Paste your MCP endpoint URL into any AI agent. It discovers all your connected apps and tools instantly. No per-app wiring."
               icon={<SparkleIcon />}
             />
           </div>
@@ -90,7 +88,7 @@ function HomePage() {
             Top 10 integrations
           </h2>
           <p className="mt-4 text-center text-stone-400">
-            Starting with these ten. New integrations added regularly based on what you ask for.
+            Starting with these ten. Each integration is built and maintained by us. You just click connect.
           </p>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -153,7 +151,7 @@ function HomePage() {
             Your data stays yours
           </h2>
           <p className="mt-4 text-center text-stone-400">
-            Wormhole runs on your own infrastructure. Nothing is stored on our servers.
+            Wormhole proxies your data in real time. Nothing is stored on our databases.
           </p>
 
           <div className="mt-14 grid gap-8 sm:grid-cols-3">
@@ -170,9 +168,9 @@ function HomePage() {
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
                 <ServerIcon />
               </div>
-              <h3 className="mt-5 font-semibold text-white">No data stored on our servers</h3>
+              <h3 className="mt-5 font-semibold text-white">No data stored</h3>
               <p className="mt-2 text-sm text-stone-400">
-                Wormhole runs on your Cloudflare account. Your OAuth tokens and app data never touch our infrastructure.
+                Wormhole proxies requests in real time. Your OAuth tokens and app data never touch our databases. We do not store, cache, or log your SaaS data.
               </p>
             </div>
             <div className="text-center">
@@ -184,6 +182,27 @@ function HomePage() {
                 One click disconnects any app and permanently deletes its tokens. You are always in control.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section id="signup" className="mt-32 w-full max-w-3xl text-center">
+          <div className="rounded-3xl border border-stone-800 bg-gradient-to-b from-stone-900 to-stone-950 p-12 sm:p-16">
+            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Ready to connect your apps?
+            </h2>
+            <p className="mt-4 text-lg text-stone-400">
+              Create your account in 30 seconds. Your personal MCP endpoint is waiting.
+            </p>
+            <a
+              href="#"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-8 py-4 text-lg font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Join the waitlist
+            </a>
+            <p className="mt-4 text-sm text-stone-600">
+              No credit card required. Free during beta.
+            </p>
           </div>
         </section>
       </main>

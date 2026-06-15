@@ -87,9 +87,18 @@ function PrivacyPage() {
 
           <h2>Third-party sharing</h2>
           <p>
-            Wormhole does not share your data with any third party. Your tokens and configuration
-            run entirely within your own Cloudflare Worker deployment. No data is sent to external
-            analytics, monitoring, or advertising services.
+            Wormhole does not share your data with any third party. Wormhole is a hosted service
+            running on Cloudflare Workers. Your tokens and configuration data are stored on
+            Wormhole&rsquo;s infrastructure. No data is sent to external analytics, monitoring, or
+            advertising services.
+          </p>
+
+          <h2>About our infrastructure</h2>
+          <p>
+            Wormhole is a hosted service. Your OAuth tokens and configuration are stored on
+            Wormhole&rsquo;s infrastructure, which runs on Cloudflare Workers. You do not need
+            a Cloudflare account to use Wormhole. We manage the infrastructure so you can focus
+            on connecting your apps and using your agent.
           </p>
 
           <h2>Your control</h2>

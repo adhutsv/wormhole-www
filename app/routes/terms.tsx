@@ -26,16 +26,17 @@ function TermsPage() {
 
           <h2>2. What Wormhole does</h2>
           <p>
-            Wormhole is a personal AI agent gateway. It connects your AI agent to SaaS applications
-            you choose, such as Google Workspace, Notion, Slack, GitHub, and others. Wormhole handles
-            authentication so your agent can access your apps through a single connection.
+            Wormhole is a hosted service that connects your AI agent to SaaS applications you
+            choose, such as Google Workspace, Notion, Slack, GitHub, and others. We manage the
+            infrastructure. You manage your accounts and app connections. Wormhole handles
+            authentication so your agent can access your apps through a single MCP endpoint.
           </p>
 
           <h2>3. Your account</h2>
           <p>When you use Wormhole, you are responsible for:</p>
           <ul>
             <li>
-              Keeping your Cloudflare account and credentials secure.
+              Keeping your Wormhole account credentials secure.
             </li>
             <li>
               Reviewing and approving the permissions requested by each connected SaaS app before
@@ -79,7 +80,14 @@ function TermsPage() {
             acceptance of the revised terms.
           </p>
 
-          <h2>8. Contact</h2>
+          <h2>8. Service availability</h2>
+          <p>
+            Wormhole is currently in beta. We aim to provide reliable service but do not guarantee
+            uninterrupted availability. We may take the service offline for maintenance or updates.
+            We will endeavour to provide advance notice of planned downtime.
+          </p>
+
+          <h2>9. Contact</h2>
           <p>
             Questions about these terms? Open an issue on the Wormhole GitHub repository or reach
             out through the project page.
