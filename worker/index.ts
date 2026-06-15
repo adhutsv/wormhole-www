@@ -17,32 +17,23 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    console.log(`[wormhole-site] ${request.method} ${path}`);
-
-    // 1) Try ASSETS for exact file matches (CSS, JS, SVG, etc.)
+    // 1) Try ASSETS for exact file matches (CSS, JS, SVG, favicon, etc.)
     try {
       const assetResp = await env.ASSETS.fetch(request);
-      console.log(`[wormhole-site] ASSETS returned ${assetResp.status} for ${path}`);
-      // Serve 200/304 (actual assets). 307 redirects mean ASSETS
-      // didn't find a match — fall through to SPA routing.
       if (assetResp.status === 200 || assetResp.status === 304) {
         return assetResp;
       }
-    } catch (err) {
-      console.error(`[wormhole-site] ASSETS error for ${path}:`, err);
+    } catch {
+      // ASSETS binding may throw if not configured
     }
 
-    // 2) For routes without file extensions (SPA client-side routes),
-    //    or the root, serve index.html so TanStack Router handles it.
+    // 2) SPA fallback: serve index.html for any path without a file extension.
+    //    Use a clean request (don't inherit headers) — ASSETS may 307 otherwise.
     if (path === "/" || !hasFileExtension(path)) {
-      console.log(`[wormhole-site] SPA fallback: serving /index.html for ${path}`);
-      const indexUrl = new URL("/index.html", url);
+      const indexReq = new Request(`https://${url.host}/index.html`);
       try {
-        const resp = await env.ASSETS.fetch(new Request(indexUrl, request));
-        console.log(`[wormhole-site] SPA fallback result: ${resp.status}`);
-        return resp;
-      } catch (err) {
-        console.error(`[wormhole-site] SPA fallback error:`, err);
+        return env.ASSETS.fetch(indexReq);
+      } catch {
         return new Response("Not Found", { status: 404 });
       }
     }
