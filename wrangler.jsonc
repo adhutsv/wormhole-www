@@ -6,8 +6,5 @@
   "assets": {
     "directory": "dist",
     "binding": "ASSETS"
-  },
-  "routes": [
-    { "pattern": "wormhole.menuvlog.com", "custom_domain": true }
-  ]
+  }
 }

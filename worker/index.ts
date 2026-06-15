@@ -15,24 +15,26 @@ export default {
     // Try the assets binding first
     try {
       const assetResp = await env.ASSETS.fetch(request);
-      // If the asset binding returns 200, serve it
+      // Serve if it's a successful 2xx response
       if (assetResp.ok) return assetResp;
-      // If it returns 404 but the path looks like a file (has an extension),
-      // let the 404 through
-      if (path.includes(".") && !path.endsWith("/")) {
-        return assetResp;
-      }
     } catch {
       // ASSETS binding may throw if not configured — fall through
     }
 
     // SPA fallback: serve index.html for client-side routes
-    const indexPath = new URL("/index.html", url);
-    const indexRequest = new Request(indexPath, request);
-    try {
-      return env.ASSETS.fetch(indexRequest);
-    } catch {
-      return new Response("Not Found", { status: 404 });
+    // Only fallback for paths that don't look like static files.
+    // The ASSETS binding returns 307 for directory-like paths —
+    // treat those as SPA routes too.
+    if (path === "/" || (!path.includes(".") && !path.endsWith("/"))) {
+      const indexPath = new URL("/index.html", url);
+      const indexRequest = new Request(indexPath, request);
+      try {
+        return env.ASSETS.fetch(indexRequest);
+      } catch {
+        return new Response("Not Found", { status: 404 });
+      }
     }
+
+    return new Response("Not Found", { status: 404 });
   },
 };
