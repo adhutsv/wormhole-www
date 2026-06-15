@@ -18,5 +18,5 @@
     },
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["app/**/*", "app.config.ts"]
+  "include": ["app/**/*", "worker/**/*", "app.config.ts"]
 }

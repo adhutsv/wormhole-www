@@ -13,14 +13,14 @@ function HomePage() {
           <WormholeIcon />
           wormhole
         </a>
-        <a
-          href="https://github.com/adhutsv/wormhole"
-          className="text-sm text-stone-400 transition-colors hover:text-white"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
+        <nav className="flex items-center gap-6 text-sm text-stone-400">
+          <a href="/privacy" className="transition-colors hover:text-white">
+            Privacy
+          </a>
+          <a href="/terms" className="transition-colors hover:text-white">
+            Terms
+          </a>
+        </nav>
       </header>
 
       {/* Hero */}
@@ -34,9 +34,8 @@ function HomePage() {
           </h1>
 
           <p className="mt-6 text-lg leading-relaxed text-stone-400 sm:text-xl">
-            One endpoint. All your Cloudflare services and Google Workspace,
-            accessible through a single MCP interface. No more wiring up
-            individual integrations for every tool your agents need.
+            Your AI agent, connected to the apps you use every day.
+            Gmail, Calendar, Notion, Slack — one click, no code.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -46,9 +45,6 @@ function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-              </svg>
               Get started
             </a>
             <a
@@ -69,66 +65,125 @@ function HomePage() {
           <div className="mt-16 grid gap-8 sm:grid-cols-3">
             <StepCard
               step="01"
-              title="Connect"
-              description="Add your Cloudflare account with an API token. Connect Google Workspace with OAuth — read-only access to Gmail, Calendar, and Drive."
+              title="Pick your apps"
+              description="Choose from popular SaaS apps: Google Workspace, Notion, Slack, GitHub, and more. We add new ones based on what you ask for."
               icon={<PlugIcon />}
             />
             <StepCard
               step="02"
-              title="Authorise"
-              description="Wormhole handles OAuth tokens and API keys securely in your own Cloudflare Worker. No data leaves your infrastructure."
+              title="Sign in once"
+              description="OAuth in one click. Read-only by default. You control exactly what your agent can see and do. No passwords stored."
               icon={<ShieldIcon />}
             />
             <StepCard
               step="03"
-              title="Use"
-              description="Your AI agents discover all available tools through a single MCP endpoint. No per-tool wiring, no vendor lock-in."
+              title="Your agent is ready"
+              description="Ask your AI agent to check your calendar, find a draft, or search your notes. It just works — no setup, no code."
               icon={<SparkleIcon />}
             />
           </div>
         </section>
 
-        {/* Supported services */}
+        {/* Top 10 integrations */}
         <section className="mt-32 w-full max-w-5xl">
           <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Supported services
+            Top 10 integrations
           </h2>
+          <p className="mt-4 text-center text-stone-400">
+            Starting with these ten. New integrations added regularly based on what you ask for.
+          </p>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <ServiceBadge name="Cloudflare API" icon={<CloudflareIcon />} />
-            <ServiceBadge name="Gmail" icon={<GmailIcon />} />
-            <ServiceBadge name="Calendar" icon={<CalendarIcon />} />
-            <ServiceBadge name="Drive" icon={<DriveIcon />} />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <AppCard
+              name="Google Workspace"
+              description="Gmail, Calendar, Drive"
+              color="bg-blue-500/10 text-blue-400 border-blue-500/20"
+            />
+            <AppCard
+              name="Notion"
+              description="Notes, docs, wikis"
+              color="bg-zinc-500/10 text-zinc-400 border-zinc-500/20"
+            />
+            <AppCard
+              name="Slack"
+              description="Messages, channels"
+              color="bg-green-500/10 text-green-400 border-green-500/20"
+            />
+            <AppCard
+              name="GitHub"
+              description="Repos, issues, PRs"
+              color="bg-purple-500/10 text-purple-400 border-purple-500/20"
+            />
+            <AppCard
+              name="Linear"
+              description="Project tracking"
+              color="bg-indigo-500/10 text-indigo-400 border-indigo-500/20"
+            />
+            <AppCard
+              name="Stripe"
+              description="Payments, invoices"
+              color="bg-teal-500/10 text-teal-400 border-teal-500/20"
+            />
+            <AppCard
+              name="Airtable"
+              description="Spreadsheets, databases"
+              color="bg-orange-500/10 text-orange-400 border-orange-500/20"
+            />
+            <AppCard
+              name="Salesforce"
+              description="CRM, pipelines"
+              color="bg-sky-500/10 text-sky-400 border-sky-500/20"
+            />
+            <AppCard
+              name="HubSpot"
+              description="Marketing, sales"
+              color="bg-amber-500/10 text-amber-400 border-amber-500/20"
+            />
+            <AppCard
+              name="Jira"
+              description="Issues, sprints"
+              color="bg-blue-500/10 text-blue-400 border-blue-500/20"
+            />
           </div>
         </section>
 
-        {/* Architecture */}
+        {/* Your data stays yours */}
         <section className="mt-32 w-full max-w-5xl">
           <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Runs on your infrastructure
+            Your data stays yours
           </h2>
-
-          <p className="mt-6 text-center text-lg text-stone-400">
-            Wormhole is a single Cloudflare Worker. You deploy it once, and it
-            becomes the gateway between your agents and your services. No
-            third-party services, no data egress, no usage limits.
+          <p className="mt-4 text-center text-stone-400">
+            Wormhole runs on your own infrastructure. Nothing is stored on our servers.
           </p>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/50 p-6">
-            <pre className="overflow-x-auto text-sm text-stone-300">
-              <code className="font-mono">{`# Deploy in under a minute
-npx wrangler deploy
-
-# Your agents connect to
-https://mcp.yourdomain.com/mcp
-
-# Tools are auto-discovered
-→ gmail_list_drafts
-→ calendar_list_events
-→ drive_list_files
-→ cloudflare-api_search
-→ ...and any MCP server you add`}</code>
-            </pre>
+          <div className="mt-14 grid gap-8 sm:grid-cols-3">
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
+                <EyeIcon />
+              </div>
+              <h3 className="mt-5 font-semibold text-white">Read-only by default</h3>
+              <p className="mt-2 text-sm text-stone-400">
+                Your agent can read your calendar, drafts, and files. It cannot modify, delete, or send anything unless you say so.
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
+                <ServerIcon />
+              </div>
+              <h3 className="mt-5 font-semibold text-white">No data stored on our servers</h3>
+              <p className="mt-2 text-sm text-stone-400">
+                Wormhole runs on your Cloudflare account. Your OAuth tokens and app data never touch our infrastructure.
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400">
+                <RevokeIcon />
+              </div>
+              <h3 className="mt-5 font-semibold text-white">Revoke access anytime</h3>
+              <p className="mt-2 text-sm text-stone-400">
+                One click disconnects any app and permanently deletes its tokens. You are always in control.
+              </p>
+            </div>
           </div>
         </section>
       </main>
@@ -136,7 +191,7 @@ https://mcp.yourdomain.com/mcp
       {/* Footer */}
       <footer className="border-t border-stone-800 px-6 py-8 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-stone-500">
-          <span>Wormhole — open source MCP gateway</span>
+          <span>Built on Cloudflare Workers</span>
           <div className="flex gap-6">
             <a href="/privacy" className="transition-colors hover:text-stone-300">
               Privacy
@@ -166,11 +221,11 @@ function StepCard({ step, title, description, icon }: { step: string; title: str
   );
 }
 
-function ServiceBadge({ name, icon }: { name: string; icon: React.ReactNode }) {
+function AppCard({ name, description, color }: { name: string; description: string; color: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-stone-800 bg-stone-900/40 px-5 py-4 transition-colors hover:border-stone-700">
-      <span className="text-stone-400">{icon}</span>
-      <span className="font-medium text-stone-200">{name}</span>
+    <div className={`rounded-xl border bg-stone-900/40 px-5 py-4 transition-colors hover:border-stone-600 ${color}`}>
+      <span className="font-semibold text-sm text-white">{name}</span>
+      <p className="mt-1 text-xs text-stone-400">{description}</p>
     </div>
   );
 }
@@ -225,37 +280,30 @@ function SparkleIcon() {
   );
 }
 
-function CloudflareIcon() {
+function EyeIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M16.509 16.845c.148-.507.091-.97-.155-1.316-.225-.317-.605-.499-1.062-.52l-8.66-.113a.156.156 0 0 1-.133-.07.194.194 0 0 1-.02-.156.239.239 0 0 1 .203-.156l8.736-.114c1.033-.049 2.005-.393 2.758-1.002.855-.71 1.373-1.678 1.49-2.847a4.17 4.17 0 0 0-.986-3.004 4.34 4.34 0 0 0-2.902-1.606h-.014c-.02 0-.035-.014-.042-.029a4.807 4.807 0 0 0-.176-.344 5.954 5.954 0 0 0-1.266-1.68C14.093 4.69 12.614 4.04 11.003 4c-2.037-.07-3.867.844-4.92 2.31a5.04 5.04 0 0 0-.098.134c-.014.02-.035.02-.049.014a2.857 2.857 0 0 0-.218-.07c-.507-.142-1.028-.17-1.541-.085a3.921 3.921 0 0 0-2.58 1.569C.63 9.036.317 10.628.817 12.176c.493 1.527 1.59 2.607 3.06 3.08a14.94 14.94 0 0 0 2.835.578l1.674.17c.077.008.12.085.07.142-.803.994-1.787 2.425-2.187 3.558-.401 1.132-.148 1.894.908 1.894.732 0 1.864-.606 3.121-2.254.247-.324.486-.662.718-1.008l.028-.042c.014-.021.035-.028.056-.014.225.148.486.247.753.296.514.099 1.028.078 1.52-.056.507-.141.936-.38 1.273-.704.344-.324.605-.718.774-1.161z" />
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+      <circle cx="12" cy="12" r="3" />
     </svg>
   );
 }
 
-function GmailIcon() {
+function ServerIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+      <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+      <line x1="6" y1="6" x2="6.01" y2="6" />
+      <line x1="6" y1="18" x2="6.01" y2="18" />
     </svg>
   );
 }
 
-function CalendarIcon() {
+function RevokeIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
-    </svg>
-  );
-}
-
-function DriveIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M4.433 22.396l4-6.929H24l-4 6.929H4.433zm3.566-6.929l-4-6.929L12.965 1.61l4 6.929-8.966 3.928zM13.568 7.54l4-6.929L24 4.608l-4 6.929-6.432-3.997z" />
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
     </svg>
   );
 }

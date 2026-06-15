@@ -1,4 +1,13 @@
 {
   "name": "wormhole-site",
-  "pages_build_output_dir": "dist"
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-06-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    { "pattern": "wormhole.menuvlog.com", "custom_domain": true }
+  ]
 }
