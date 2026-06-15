@@ -13,11 +13,17 @@ function HomePage() {
           <WormholeIcon />
           wormhole
         </a>
-        <nav className="flex items-center gap-6 text-sm text-stone-400">
-          <a href="/privacy" className="transition-colors hover:text-white">
+        <nav className="flex items-center gap-6 text-sm">
+          <a
+            href="https://mcp.menuvlog.com"
+            className="rounded-lg border border-violet-500/30 px-4 py-1.5 font-medium text-violet-300 transition-colors hover:border-violet-400 hover:text-violet-200"
+          >
+            Log In
+          </a>
+          <a href="/privacy" className="text-stone-400 transition-colors hover:text-white">
             Privacy
           </a>
-          <a href="/terms" className="transition-colors hover:text-white">
+          <a href="/terms" className="text-stone-400 transition-colors hover:text-white">
             Terms
           </a>
         </nav>

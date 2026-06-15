@@ -7,9 +7,15 @@ export const Route = createFileRoute("/privacy")({
 function PrivacyPage() {
   return (
     <div className="min-h-screen">
-      <header className="flex items-center px-6 py-5 lg:px-12">
+      <header className="flex items-center justify-between px-6 py-5 lg:px-12">
         <a href="/" className="text-sm text-stone-400 transition-colors hover:text-white">
           &larr; Back
+        </a>
+        <a
+          href="https://mcp.menuvlog.com"
+          className="rounded-lg border border-violet-500/30 px-4 py-1.5 text-sm font-medium text-violet-300 transition-colors hover:border-violet-400 hover:text-violet-200"
+        >
+          Log In
         </a>
       </header>
 
