@@ -17,61 +17,123 @@ function PrivacyPage() {
         <article className="prose prose-invert prose-stone max-w-none">
           <h1>Privacy Policy</h1>
           <p className="text-stone-400">Last updated: June 2026</p>
+
           <p>
-            Wormhole (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is an open-source MCP gateway you deploy on
-            your own Cloudflare infrastructure. This privacy policy explains how we handle data when you use
-            the Wormhole Worker.
+            Wormhole connects your AI agent to the SaaS apps you use every day. This privacy policy
+            explains what data Wormhole accesses, how it is handled, and your rights.
           </p>
 
-          <h2>Data we access</h2>
+          <h2>What data we access</h2>
           <p>
-            Wormhole accesses the following Google Workspace data on your behalf, strictly through the OAuth tokens
-            you provide during setup:
+            Wormhole only accesses data you explicitly authorise. When you connect a SaaS app, you
+            go through that app&rsquo;s own OAuth consent screen. You see exactly what permissions are
+            being requested before you approve. Wormhole never accesses anything beyond the permissions
+            you grant.
+          </p>
+          <p>Examples of what connecting different apps looks like:</p>
+          <ul>
+            <li>
+              <strong>Google Workspace</strong> &mdash; read-only access to draft emails, calendar
+              events, and Drive file metadata. No inbox access, no ability to send or delete.
+            </li>
+            <li>
+              <strong>Notion</strong> &mdash; read access to pages and databases you choose to share.
+              No ability to create, edit, or delete content.
+            </li>
+            <li>
+              <strong>Slack</strong> &mdash; read channel names, message history, and user profiles.
+              No ability to send messages or modify workspace settings.
+            </li>
+            <li>
+              <strong>GitHub</strong> &mdash; read access to repositories, issues, and pull requests.
+              No ability to push code or modify repository settings.
+            </li>
+          </ul>
+          <p>
+            Every app has its own permission set. You review and approve each one individually. Wormhole
+            will never request more than what each integration needs to function.
+          </p>
+
+          <h2>How we use your data</h2>
+          <p>
+            All data accessed through Wormhole is processed solely to fulfil the tool requests made
+            by your AI agent. When your agent asks for your calendar events, Wormhole fetches them
+            from Google Calendar and returns them directly to the agent. When your agent asks for your
+            Notion pages, Wormhole fetches them from Notion and returns them immediately.
+          </p>
+          <p>
+            Data is fetched in real time and returned directly. Wormhole does not store, cache, log,
+            or retain any of your SaaS data beyond the duration of a single request.
+          </p>
+
+          <h2>What we store</h2>
+          <p>
+            The only information Wormhole stores persistently is:
           </p>
           <ul>
-            <li><strong>Gmail drafts</strong> — read-only access to draft email metadata and content</li>
-            <li><strong>Calendar events</strong> — read-only access to event summaries, times, and attendees</li>
-            <li><strong>Drive files</strong> — read-only access to file metadata for files you have created or opened with this app</li>
+            <li>
+              <strong>OAuth tokens</strong> &mdash; encrypted at rest, used only to authenticate
+              API requests on your behalf.
+            </li>
+            <li>
+              <strong>Configuration metadata</strong> &mdash; which apps you have connected and
+              basic status information.
+            </li>
           </ul>
-
-          <h2>How we use data</h2>
           <p>
-            All data accessed through Wormhole is processed solely to fulfil the tool requests made by your AI agents.
-            Data is fetched in real time from Google APIs and returned directly to the requesting agent. Wormhole does not
-            store, cache, or retain any Google Workspace data beyond the duration of a single request.
-          </p>
-
-          <h2>Data storage</h2>
-          <p>
-            The only data Wormhole stores persistently in your Cloudflare Worker are OAuth tokens (encrypted at rest by
-            Cloudflare Durable Objects) and server configuration metadata. No email content, calendar details, or file
-            contents are stored.
+            No email content, calendar details, file contents, messages, or any other application
+            data is ever stored.
           </p>
 
           <h2>Third-party sharing</h2>
           <p>
-            Wormhole does not share your data with any third party. The Worker runs entirely on your own Cloudflare
-            account. No data is sent to external analytics, monitoring, or advertising services.
+            Wormhole does not share your data with any third party. Your tokens and configuration
+            run entirely within your own Cloudflare Worker deployment. No data is sent to external
+            analytics, monitoring, or advertising services.
           </p>
 
           <h2>Your control</h2>
           <p>
-            You can revoke Wormhole&rsquo;s access to your Google account at any time through your
-            Google account permissions page. Disconnecting a service in the Wormhole dashboard immediately
-            deletes the associated OAuth tokens.
+            You are always in control:
+          </p>
+          <ul>
+            <li>
+              Revoke access to any connected app at any time through that app&rsquo;s account
+              permissions page (for Google: your Google Account security settings; for GitHub:
+              your GitHub Applications settings, and so on).
+            </li>
+            <li>
+              Disconnecting an app in the Wormhole dashboard immediately and permanently deletes
+              the associated OAuth tokens. No residual access remains.
+            </li>
+          </ul>
+
+          <h2>Data retention</h2>
+          <p>
+            OAuth tokens are retained only while an app remains connected. When you disconnect an
+            app, all associated tokens are deleted immediately. Application data is never retained
+            beyond the duration of a single API request.
+          </p>
+
+          <h2>Legal basis (GDPR)</h2>
+          <p>
+            Wormhole processes data based on your explicit consent, which you provide by connecting
+            each SaaS app and approving its specific permissions. You can withdraw consent at any
+            time by disconnecting the app.
           </p>
 
           <h2>Contact</h2>
           <p>
-            Wormhole is maintained as an open-source project. For privacy-related inquiries,
-            open an issue on the GitHub repository.
+            Wormhole is maintained as an open-source project. For privacy-related inquiries or to
+            exercise your data rights, open an issue on our GitHub repository or contact the
+            maintainer through the project page.
           </p>
         </article>
       </main>
 
       <footer className="border-t border-stone-800 px-6 py-8 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-stone-500">
-          <span>Wormhole — open source MCP gateway</span>
+          <span>Built on Cloudflare Workers</span>
           <div className="flex gap-6">
             <a href="/privacy" className="transition-colors hover:text-stone-300">Privacy</a>
             <a href="/terms" className="transition-colors hover:text-stone-300">Terms</a>
