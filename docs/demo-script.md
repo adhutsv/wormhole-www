@@ -1,0 +1,14 @@
+# YouTube Demo Script — Wormhole OAuth Verification
+
+**Duration**: 2 minutes 20 seconds
+**Style**: Clean screen recording, no music, voiceover narration
+
+| Timestamp | Visual | Voiceover |
+|-----------|--------|-----------|
+| 0:00–0:10 | Terminal showing `npx wrangler deploy` completing successfully. Wormhole logo appears. | "Wormhole is an open-source MCP gateway. You deploy it once on Cloudflare Workers, and it connects your AI agents to Cloudflare services and Google Workspace through a single endpoint." |
+| 0:10–0:40 | Browser opens to the Wormhole dashboard. User clicks "Connect" for Google Workspace. Google OAuth consent screen appears, clearly listing all three scopes: Gmail (read-only), Calendar (read-only), Drive (read-only). User clicks "Allow". | "When you connect Google Workspace, you see exactly what permissions Wormhole requests. Read-only access to draft emails, calendar events, and Google Drive file metadata. No write access, no inbox access, no file content access. Everything is clearly listed on Google's consent screen. You are in control." |
+| 0:40–1:10 | Switch to Pi dashboard. Show MCP settings with wormhole connected. In the chat interface, type: "list my calendar events for today." Wormhole returns a clean JSON response with event summaries, times, and attendees. | "Once connected, your AI agents discover all available tools automatically. Here, an agent is asked to list today's calendar events. Wormhole proxies the request to Google Calendar's API using your OAuth token, returns the results, and stores nothing." |
+| 1:10–1:40 | In the same chat, type: "show me my draft emails." Wormhole returns draft IDs and subject lines. Then: "read draft with ID X." Full draft content appears. | "The same flow works for Gmail drafts. The agent can list drafts and read specific ones. No inbox access, no ability to send or modify — strictly read-only draft access. The data flows from Google to your agent, nowhere else." |
+| 1:40–2:10 | Type: "find files named proposal in my drive." Wormhole returns matching file metadata: names, types, modification dates. | "And for Google Drive. The agent can search and list files by name, type, or modification date. File metadata only — no content access, no upload, no deletion." |
+| 2:10–2:20 | Return to Wormhole dashboard. Click "Disconnect" on Google Workspace. Confirmation dialog appears. After confirmation, status changes to "disconnected." | "Disconnecting is instant. One click, and all OAuth tokens are permanently deleted from your Worker. No residual access remains. You are always in control." |
+| 2:20–2:30 | Wormhole logo on dark background. URL: wormhole.menuvlog.com. "Open source. Self-hosted. Read-only by design." | "Wormhole is open source, self-hosted on your own infrastructure, and read-only by design. Your data stays in your Google account. Your agents get the tools they need. Nothing more." |
